@@ -1,0 +1,256 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.pageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.pageTitle {
+  font-size: var(--text-3xl);
+  font-weight: var(--font-black);
+  color: var(--color-text-primary);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.pageSubtitle {
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-1);
+}
+
+.headerActions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+/* Stats row */
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+
+/* Main grid */
+.mainGrid {
+  display: grid;
+  grid-template-columns: 300px 1fr 280px;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.cardTitle {
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+}
+
+/* Score Card */
+.scoreCard {
+  display: flex;
+  flex-direction: column;
+}
+
+.scoreSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.scoreRingWrap {
+  position: relative;
+}
+
+.scoreCenterText {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.scoreValue {
+  font-size: 2.25rem;
+  font-weight: var(--font-black);
+  color: var(--color-text-primary);
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.scoreMax {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.scoreLegend {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.legendItem strong {
+  margin-left: auto;
+  color: var(--color-text-primary);
+  font-weight: var(--font-semibold);
+}
+
+.legendDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.legendDotGreen { background: var(--color-success); }
+.legendDotYellow { background: var(--color-warning); }
+.legendDotRed { background: var(--color-danger); }
+
+.progressSection {
+  margin-bottom: var(--space-4);
+}
+
+/* Controls */
+.controlsCard {}
+
+.controlsList {
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+.controlRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+  transition: background var(--transition-fast);
+}
+
+.controlRow:hover {
+  background: var(--color-bg-subtle);
+}
+
+.controlRow:last-child {
+  border-bottom: none;
+}
+
+.ctrlStatus {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ctrlStatus_covered {
+  background: var(--color-success-subtle);
+  color: var(--color-success);
+}
+
+.ctrlStatus_partial {
+  background: var(--color-warning-subtle);
+  color: var(--color-warning);
+}
+
+.ctrlStatus_missing {
+  background: var(--color-danger-subtle);
+  color: var(--color-danger);
+}
+
+.ctrlId {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  min-width: 44px;
+}
+
+.ctrlName {
+  flex: 1;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Activity */
+.activityList {
+  display: flex;
+  flex-direction: column;
+}
+
+.activityItem {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.activityItem:last-child {
+  border-bottom: none;
+}
+
+.activityIcon {
+  font-size: var(--text-lg);
+  flex-shrink: 0;
+  line-height: 1.4;
+}
+
+.activityContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.activityMsg {
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+}
+
+.activityTime {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* Responsive */
+@media (max-width: 1280px) {
+  .mainGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .activityCard {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .statsRow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mainGrid {
+    grid-template-columns: 1fr;
+  }
+  .pageHeader {
+    flex-direction: column;
+  }
+}
